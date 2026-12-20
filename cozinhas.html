@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Casa Oliva · Simular um pedido de orçamento | DevTech</title>
+  <meta name="description" content="Demonstração da DevTech para carpintarias. Monte um pedido de orçamento de cozinha por medida no Porto.">
+  <link rel="icon" href="marca.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8f4eb;color:#273423;font:1rem/1.55 system-ui,sans-serif}
+    a{color:inherit;text-underline-offset:4px}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 4.5%;flex-wrap:wrap}
+    header{background:#283927;color:#fffbf3;font-size:.93rem}
+    header strong{font-family:Georgia,serif;font-size:1.4rem;font-weight:400;letter-spacing:-.035em}
+    header span{font-size:.875rem}
+    main{display:grid;grid-template-columns:46% 1fr;min-height:calc(100svh - 134px);align-items:stretch}
+    .picture{position:relative;isolation:isolate;display:flex;align-items:end;padding:8%;color:white;background:#564222;overflow:hidden}
+    img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+    .picture:after{content:'';position:absolute;inset:42% 0 0;background:linear-gradient(transparent,#271508ba);z-index:-1}
+    .sign{line-height:1;margin:0;font-family:Georgia,serif;letter-spacing:-.055em;font-size:clamp(3rem,6.9vw,7.3rem)}
+    .form{margin:auto;padding:50px 10%;max-width:760px;width:100%}
+    h1{font:400 clamp(2.3rem,4.4vw,4.7rem)/.99 Georgia,serif;letter-spacing:-.052em;margin:14px 0 20px}
+    .kicker{color:#846135;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin:0}
+    .intro{color:#54584c;max-width:460px;margin:0 0 24px}
+    label{font-size:.96rem;display:block;margin:16px 0 7px;font-weight:600}
+    button,select{font:inherit;cursor:pointer;width:100%;padding:13px 16px;border:1px solid #918c7c;color:#273423;background:transparent;border-radius:5px}
+    button,.contact{display:block;color:white;background:#2c4430;font-weight:600;letter-spacing:-.02em;border:none;margin-top:24px}
+    button:hover,.contact:hover{background:#426248}
+    button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cd894b;outline-offset:4px}
+    small{display:block;margin-top:12px;font-size:.88rem;color:#626458}
+    .summary{background:#e8ebdf;padding:24px;margin-top:28px;border-left:3px solid #576643;scroll-margin:28px}
+    h2{font:400 1.7rem/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
+    .summary p{overflow-wrap:anywhere}
+    .contact{padding:14px 18px;text-align:center;text-decoration:none;border-radius:4px}
+    footer{border-top:1px solid #d8d4c8;font-size:.92rem}
+    @media(max-width:780px){
+      main{grid-template-columns:100%}
+      header{gap:3px 15px;padding:14px 6%}
+      header strong{font-size:1.2rem}
+      header span{font-size:.82rem}
+      .picture{min-height:28svh;padding:6%}
+      .form{padding:30px 6% 40px}
+      .summary{padding:18px}
+      footer{padding:20px 6%}
+    }
+  </style>
+</head>
+<body>
+  <header><strong>Casa Oliva</strong><span>Demonstração DevTech · Empresa fictícia</span></header>
+  <main>
+    <div class="picture">
+      <img src="cozinha.jpg" alt="Cozinha ilustrativa em madeira clara com luz natural e chão de terracota." width="1122" height="1402">
+      <p class="sign">Casa <i>Oliva.</i></p>
+    </div>
+    <section class="form">
+      <p class="kicker">Carpintaria · Grande Porto</p>
+      <h1>A sua cozinha,<br><i>por medida.</i></h1>
+      <p class="intro">Em três escolhas, prepare um pedido de orçamento para a nossa equipa.</p>
+      <form id="quote">
+        <label for="service">O que pretende fazer?</label>
+        <select id="service"><option>Uma cozinha nova</option><option>Renovar as portas dos armários</option><option>Instalar uma ilha à medida</option></select>
+        <label for="town">Em que concelho fica a obra?</label>
+        <select id="town"><option>Porto</option><option>Matosinhos</option><option>Vila Nova de Gaia</option><option>Maia</option></select>
+        <label for="when">Quando gostaria de iniciar a obra?</label>
+        <select id="when"><option>No próximo mês</option><option>Daqui a 2 a 3 meses</option><option>Daqui a mais de 3 meses</option><option>Ainda sem data</option></select>
+        <button type="submit">Ver pedido de exemplo</button>
+        <small>Simulação sem compromisso. Os dados ficam neste dispositivo.</small>
+      </form>
+      <div class="summary" id="summary" hidden tabindex="-1">
+        <h2>O que chega à carpintaria</h2>
+        <p id="quote-text"></p>
+        <small>Este pedido é fictício. Nenhuma mensagem foi enviada.</small>
+        <a class="contact" target="_blank" rel="noopener noreferrer" href="https://wa.me/5542991546824?text=Vi%20o%20exemplo%20Casa%20Oliva%20e%20gostaria%20de%20um%20site%20com%20pedidos%20de%20or%C3%A7amento%20para%20a%20minha%20empresa.">Quero um site assim da DevTech</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="portfolio.html">← Voltar ao portfólio</a><a href="contato.html?assunto=site">Falar com a DevTech</a></footer>
+  <script>
+    const quote = document.getElementById('quote');
+    const summary = document.getElementById('summary');
+    const val = id => document.getElementById(id).value;
+    quote.addEventListener('input', () => {summary.hidden=true;});
+    quote.addEventListener('submit', event => {
+      event.preventDefault();
+      const service=val('service').toLocaleLowerCase('pt-PT');
+      const start=val('when') === 'Ainda sem data' ? 'Ainda não defini a data de início.' : 'Pretendo começar '+val('when').toLocaleLowerCase('pt-PT')+'.';
+      document.getElementById('quote-text').textContent = 'Gostaria de pedir um orçamento para '+service+' no concelho de '+val('town')+'. '+start+' De que medidas precisam?';
+      summary.hidden=false;
+      summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:'nearest'});
+    });
+  </script>
+</body>
+</html>
