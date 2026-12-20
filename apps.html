@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="devtech.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DevTech", "url": "https://devtech-ten.vercel.app/", "sameAs": ["https://www.instagram.com/devtech._/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://devtech-ten.vercel.app/#empresa", "name": "DevTech", "url": "https://devtech-ten.vercel.app/", "founder": {"@type": "Person", "name": "Leonardo Garbuio"}, "sameAs": ["https://www.instagram.com/devtech._/"]}, {"@type": "WebSite", "@id": "https://devtech-ten.vercel.app/#site", "name": "DevTech", "url": "https://devtech-ten.vercel.app/", "publisher": {"@id": "https://devtech-ten.vercel.app/#empresa"}}, {"@type": "WebPage", "@id": "https://devtech-ten.vercel.app/apps.html#pagina", "url": "https://devtech-ten.vercel.app/apps.html", "name": "Desenvolvimento de apps e MVPs para startups | DevTech", "inLanguage": "pt-BR", "isPartOf": {"@id": "https://devtech-ten.vercel.app/#site"}, "mainEntity": {"@type": "Service", "name": "Desenvolvimento de aplicativos e MVPs para startups", "provider": {"@id": "https://devtech-ten.vercel.app/#empresa"}, "url": "https://devtech-ten.vercel.app/apps.html"}}]}</script>
   <script src="devtech.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -25,9 +25,9 @@
   <a class="skip" href="#conteudo">Ir ao conteúdo</a>
   <header id="main-nav">
     <div class="container nav-container">
-      <a class="logo" href="index.html" aria-label="DevTech • Início">dev<span>tech</span></a>
+      <a class="logo" href="/" aria-label="DevTech • Início">dev<span>tech</span></a>
       <nav id="links" aria-label="Principal">
-        <a class="nav-item" href="index.html">Início</a>
+        <a class="nav-item" href="/">Início</a>
         <a class="nav-item" href="portfolio.html">Portfólio</a>
         <a class="nav-item" href="services.html">Serviços</a>
         <a class="nav-item" href="apps.html" aria-current="page">Apps e MVPs</a>
@@ -74,10 +74,11 @@
      <details><summary>O aplicativo será web ou para celular?</summary><p>Escolhemos a plataforma com base no uso e nos recursos necessários. Publicação nas lojas, integrações pagas e manutenção são definidas na proposta.</p></details>
      <details><summary>Quanto custa e quanto tempo leva?</summary><p>O orçamento e o prazo dependem do fluxo escolhido, das plataformas e das integrações. O escopo, as etapas e o período de suporte são combinados antes do início.</p></details>
     </section><section class="container end"><div><h2>Que problema sua startup resolve?</h2><p>Vamos definir juntos o primeiro teste do produto.</p></div><a class="btn" href="https://wa.me/5542991546824?text=Quero%20conversar%20sobre%20um%20MVP%20para%20minha%20startup.%20Podemos%20definir%20a%20primeira%20funcionalidade%3F" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a></section>
-  </main>
+  <section class="container sectors"><h2>Serviços da <em>DevTech</em></h2><div><a href="sites-para-carpintarias.html">Sites para carpintarias ↗</a><a href="sites-para-marcenarias.html">Sites para marcenarias ↗</a><a href="sites-para-remodelacoes.html">Sites para remodelações ↗</a></div></section>
+</main>
   <footer>
     <div class="container bottom">
-      <a class="logo" href="index.html" aria-label="DevTech • Início">dev<span>tech</span></a>
+      <a class="logo" href="/" aria-label="DevTech • Início">dev<span>tech</span></a>
       <div class="social"><a class="plain" href="https://www.instagram.com/devtech._/" target="_blank" rel="noopener noreferrer">@devtech._</a><a class="plain" href="contato.html">Contato</a><a class="plain" href="https://wa.me/5542991546824?text=Quero%20discutir%20a%20primeira%20vers%C3%A3o%20do%20app%20da%20minha%20startup%20com%20a%20DevTech." target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
     </div>
   </footer>

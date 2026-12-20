@@ -272,3 +272,14 @@ details p{padding:0 28px 22px 0}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+.sectors{padding:48px 0 64px;border-top:1px solid var(--line)}
+.sectors h2{font-size:1.7rem;margin-bottom:20px}
+.sectors div{display:flex;flex-wrap:wrap;gap:12px}
+.sectors a{border:1px solid #555;border-radius:14px;padding:14px 18px;font-weight:600}
+.sectors a:hover{border-color:var(--primary);color:var(--primary)}
+.product.niche{margin-top:46px;padding:clamp(20px,4vw,54px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.niche .app-teaser{padding:0}
+.niche h1{font-size:clamp(2.05rem,4.2vw,4.2rem);overflow-wrap:anywhere}
+.statement .tag{justify-content:center}
+@media(max-width:840px){.product.niche{grid-template-columns:100%;gap:26px}.sectors a{width:100%}.niche .art strong{font-size:1.9rem}}
